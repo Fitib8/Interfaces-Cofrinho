@@ -325,3 +325,13 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
 }
 .to-top[hidden] { display: none; }
 .to-top:hover { filter: brightness(1.1); }
+
+/* ---------- 17. Quiz ---------- */
+.quiz-q { border: 0; padding: 0; margin: 0 0 1.4rem; }
+.quiz-q legend { font-weight: 800; font-size: 1.1rem; padding: 0; margin-bottom: .5rem; }
+.quiz-opt { display: flex; align-items: center; gap: .7rem; min-height: 44px; padding: .4rem .8rem; border: 2px solid var(--border); border-radius: 12px; margin-bottom: .4rem; cursor: pointer; }
+.quiz-opt:hover { background: var(--surface-2); }
+.quiz-opt input { width: 22px; height: 22px; flex: none; margin: 0; }
+.quiz-opt:has(input:checked) { border-color: var(--primary); background: var(--surface-2); }
+.quiz-result-list { margin: .8rem 0 0; padding-left: 1.2rem; }
+.quiz-result-list li { margin-bottom: .5rem; }

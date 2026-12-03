@@ -36,6 +36,7 @@
           <li><a href="#aprender">Aprender</a></li>
           <li><a href="#glossario">Glossário</a></li>
           <li><a href="#calculadora">Calculadora</a></li>
+          <li><a href="#quiz">Quiz</a></li>
           <li><a href="#contato">Contato</a></li>
         </ul>
       </nav>
@@ -223,6 +224,23 @@
       </div>
     </section>
 
+    <!-- ============ QUIZ ============ -->
+    <section id="quiz" aria-labelledby="titulo-quiz">
+      <div class="container">
+        <h2 id="titulo-quiz">Quiz: você manda bem no dinheiro?</h2>
+        <p class="section-sub">5 perguntas rápidas para testar o que você aprendeu. Responda todas e veja o resultado.</p>
+        <form class="form-card" id="quizForm" novalidate>
+          <div id="quizBox"></div>
+          <p class="error" id="quizErro" role="alert"></p>
+          <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+            <button class="btn btn-gold" type="submit">Ver resultado</button>
+            <button class="btn btn-outline" type="button" id="quizReset">Refazer</button>
+          </div>
+        </form>
+        <div class="notice" id="quizResult" role="status" tabindex="-1" hidden style="margin-top:1rem"></div>
+      </div>
+    </section>
+
     <!-- ============ CONTATO ============ -->
     <section class="band" id="contato" aria-labelledby="titulo-contato">
       <div class="container">
@@ -274,6 +292,7 @@
             <li><a href="#aprender">3 passos</a></li>
             <li><a href="#glossario">Glossário</a></li>
             <li><a href="#calculadora">Calculadora</a></li>
+            <li><a href="#quiz">Quiz</a></li>
             <li><a href="login.html">Entrar</a></li>
           </ul>
         </nav>

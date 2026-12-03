@@ -390,6 +390,51 @@
   }
 
   /* ---------------------------------------------------------
+     9. QUIZ FINANCEIRO
+     --------------------------------------------------------- */
+  const QUIZ = [
+    { q: "Você recebeu R$ 100 de mesada e quer guardar 10%. Quanto guardar?", o: ["R$ 1", "R$ 25", "R$ 10"], c: 2, e: "10% de R$ 100 é R$ 10. Guardar antes de gastar é o hábito “pague-se primeiro”." },
+    { q: "O que é uma reserva de emergência?", o: ["Dinheiro separado para uma viagem", "Dinheiro guardado para imprevistos", "Um investimento de alto risco"], c: 1, e: "A reserva de emergência cobre imprevistos, como um celular quebrado, sem precisar pedir emprestado." },
+    { q: "O que são juros compostos?", o: ["Juros que rendem sobre o valor guardado e também sobre os juros anteriores", "Juros que nunca mudam", "Uma taxa cobrada para abrir conta"], c: 0, e: "Nos juros compostos, os juros entram na conta e passam a render também: é o “juros sobre juros”." },
+    { q: "O que é inflação?", o: ["A queda dos preços", "O aumento do salário", "O aumento geral dos preços"], c: 2, e: "Com a inflação, o mesmo dinheiro compra menos coisas com o passar do tempo." },
+    { q: "Antes de parcelar uma compra, o que é mais importante conferir?", o: ["A cor do produto", "Se há juros e qual o valor total a pagar", "A opinião de um amigo"], c: 1, e: "Parcelas com juros deixam a compra mais cara. Compare o total pago com o preço à vista." }
+  ];
+
+  function initQuiz() {
+    const form = $("#quizForm"); if (!form) return;
+    const box = $("#quizBox"), err = $("#quizErro"), res = $("#quizResult");
+
+    QUIZ.forEach((item, qi) => {
+      const fs = document.createElement("fieldset"); fs.className = "quiz-q";
+      const lg = document.createElement("legend"); lg.textContent = `${qi + 1}. ${item.q}`; fs.appendChild(lg);
+      item.o.forEach((txt, oi) => {
+        const lb = document.createElement("label"); lb.className = "quiz-opt";
+        const inp = document.createElement("input"); inp.type = "radio"; inp.name = "q" + qi; inp.value = String(oi);
+        lb.appendChild(inp); lb.appendChild(document.createTextNode(txt)); fs.appendChild(lb);
+      });
+      box.appendChild(fs);
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const answers = QUIZ.map((_, qi) => { const s = form.querySelector(`input[name="q${qi}"]:checked`); return s ? Number(s.value) : null; });
+      const faltam = answers.filter((a) => a === null).length;
+      if (faltam) { err.textContent = `Responda todas as perguntas (faltam ${faltam}).`; return; }
+      err.textContent = "";
+      const pontos = answers.filter((a, i) => a === QUIZ[i].c).length;
+      const nivel = pontos === 5 ? "Mandou muito bem!" : pontos >= 3 ? "Está no caminho certo!" : "Vale reler os cartões e o glossário.";
+      const itens = QUIZ.map((it, i) => `<li><strong>${answers[i] === it.c ? "✔ Acertou" : "✖ Errou"}:</strong> ${it.e}</li>`).join("");
+      res.innerHTML = `<strong>Você acertou ${pontos} de ${QUIZ.length}. ${nivel}</strong><ol class="quiz-result-list">${itens}</ol>`;
+      res.hidden = false; res.focus();
+    });
+
+    $("#quizReset").addEventListener("click", () => {
+      form.reset(); err.textContent = ""; res.hidden = true; res.innerHTML = "";
+      const first = form.querySelector("input"); if (first) first.focus();
+    });
+  }
+
+  /* ---------------------------------------------------------
      8. BOTÃO "VOLTAR AO TOPO"
      --------------------------------------------------------- */
   function initToTop() {
@@ -404,6 +449,6 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    initA11y(); initCarousel(); initGlossary(); initCalc(); initContact(); initLogin(); initAuthTabs(); initToTop();
+    initA11y(); initCarousel(); initGlossary(); initCalc(); initContact(); initLogin(); initAuthTabs(); initToTop(); initQuiz();
   });
 })();

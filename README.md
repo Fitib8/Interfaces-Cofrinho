@@ -15,7 +15,9 @@ Site educativo para jovens de **14 a 17 anos** aprenderem a controlar, guardar e
 |---|---|
 | Carrossel | 3 slides ilustrados (SVG), com setas, bolinhas, pausa e teclado (← →) |
 | Cartões e cartões explicativos | 3 passos com "Ver exemplo" expansível |
-| Abas + pesquisa | Glossário com 10 termos, 5 categorias e busca que ignora acentos |
+| Abas + pesquisa | Glossário com 13 termos, 5 categorias e busca que ignora acentos |
+| Quiz | 5 perguntas de múltipla escolha com resultado e explicação de cada resposta |
+| Voltar ao topo | Botão flutuante, acessível por teclado |
 | Calculadora | Juros compostos com aportes mensais: total, valor guardado e juros |
 | Contato | Formulário com validação e mensagens de erro acessíveis |
 | Login e cadastro | Página com abas Entrar/Cadastrar, simulada, com validação, mostrar/ocultar senha e força da senha. Nenhuma senha é guardada |
