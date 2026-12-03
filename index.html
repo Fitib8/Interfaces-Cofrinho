@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cofrinho 2.0 — Educação financeira para adolescentes</title>
+  <meta name="description" content="Aprenda a guardar, planejar e fazer seu dinheiro crescer. Glossário, calculadora de juros compostos e dicas para adolescentes.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* Aplica preferências antes de renderizar (evita "piscar" de tema) */
+    try {
+      var s = JSON.parse(localStorage.getItem("cofrinho-a11y") || "{}");
+      var d = document.documentElement;
+      var theme = s.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      d.dataset.theme = theme;
+      if (s.contrast) d.dataset.contrast = "high";
+      if (s.dyslexia) d.dataset.dyslexia = "on";
+      if (s.motion === false) d.dataset.motion = "off";
+      d.style.setProperty("--font-scale", s.scale || 1);
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+
+  <!-- ============ CABEÇALHO ============ -->
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#inicio" aria-label="Cofrinho 2.0 — início">
+        <img class="brand-logo" src="assets/logo.svg" alt="" width="36" height="36">
+        Cofrinho 2.0
+      </a>
+      <nav aria-label="Navegação principal">
+        <ul class="nav-links">
+          <li><a href="#aprender">Aprender</a></li>
+          <li><a href="#glossario">Glossário</a></li>
+          <li><a href="#calculadora">Calculadora</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Alternar modo claro e escuro" aria-pressed="false">🌙</button>
+        <button class="icon-btn" id="a11yToggle" type="button" aria-label="Abrir painel de acessibilidade" aria-expanded="false" aria-controls="a11yPanel">♿</button>
+        <a class="btn" href="login.html">Entrar</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ PAINEL DE ACESSIBILIDADE ============ -->
+  <aside class="a11y-panel" id="a11yPanel" role="region" aria-labelledby="a11yTitle" hidden>
+    <h2 id="a11yTitle">Acessibilidade</h2>
+    <div class="a11y-row">
+      <span class="lbl" id="lblTheme">Modo escuro</span>
+      <span class="switch"><input type="checkbox" id="optDark" aria-labelledby="lblTheme"><span class="track"></span></span>
+    </div>
+    <div class="a11y-row">
+      <span class="lbl" id="lblSize">Tamanho da fonte</span>
+      <span class="a11y-size" role="group" aria-labelledby="lblSize">
+        <button class="icon-btn" type="button" id="fontDown" aria-label="Diminuir fonte">A−</button>
+        <button class="icon-btn" type="button" id="fontReset" aria-label="Fonte padrão">A</button>
+        <button class="icon-btn" type="button" id="fontUp" aria-label="Aumentar fonte">A+</button>
+      </span>
+    </div>
+    <div class="a11y-row">
+      <span class="lbl" id="lblContrast">Alto contraste</span>
+      <span class="switch"><input type="checkbox" id="optContrast" aria-labelledby="lblContrast"><span class="track"></span></span>
+    </div>
+    <div class="a11y-row">
+      <span class="lbl" id="lblDys">Fonte e espaçamento fáceis de ler</span>
+      <span class="switch"><input type="checkbox" id="optDyslexia" aria-labelledby="lblDys"><span class="track"></span></span>
+    </div>
+    <div class="a11y-row">
+      <span class="lbl" id="lblMotion">Reduzir animações</span>
+      <span class="switch"><input type="checkbox" id="optMotion" aria-labelledby="lblMotion"><span class="track"></span></span>
+    </div>
+    <div class="a11y-row">
+      <button class="btn btn-outline btn-block" type="button" id="a11yReset">Restaurar padrão</button>
+    </div>
+  </aside>
+
+  <main id="conteudo">
+    <!-- ============ HERO + CARROSSEL ============ -->
+    <section class="hero" id="inicio" aria-labelledby="titulo-hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Para quem tem 14 a 17 anos</span>
+          <h1 id="titulo-hero">Seu dinheiro, <span class="hl">suas regras</span>.</h1>
+          <p class="section-sub">Aprenda a guardar, planejar e fazer sua mesada, seu primeiro estágio ou seu jovem aprendiz render. Sem economês e sem complicação.</p>
+          <div class="hero-cta">
+            <a class="btn btn-gold" href="#calculadora">Simular meu dinheiro crescendo</a>
+            <a class="btn btn-outline" href="#glossario">Entender os termos</a>
+          </div>
+          <ul class="stats" aria-label="Números do projeto">
+            <li><strong>10</strong> termos explicados</li>
+            <li><strong>3</strong> passos para começar</li>
+            <li><strong>0</strong> dados pessoais reais</li>
+          </ul>
+        </div>
+
+        <!-- Carrossel -->
+        <div class="carousel" id="carousel" role="region" aria-roledescription="carrossel" aria-label="Destaques do Cofrinho 2.0">
+          <div class="carousel-track" id="carouselTrack" aria-live="off">
+            <figure class="slide" role="group" aria-roledescription="slide" aria-label="1 de 3" style="margin:0">
+              <img src="assets/slide1.svg" alt="Cofrinho dourado recebendo uma moeda, ao lado de uma pilha de moedas" width="800" height="400">
+              <figcaption><strong>Guardar é o primeiro passo</strong>Separe uma parte de toda grana que entrar, antes de gastar.</figcaption>
+            </figure>
+            <figure class="slide" role="group" aria-roledescription="slide" aria-label="2 de 3" style="margin:0">
+              <img src="assets/slide2.svg" alt="Barra de progresso mostrando 60 por cento de uma meta de economia para comprar um tênis" width="800" height="400">
+              <figcaption><strong>Defina metas reais</strong>Meta com valor e prazo é muito mais fácil de cumprir.</figcaption>
+            </figure>
+            <figure class="slide" role="group" aria-roledescription="slide" aria-label="3 de 3" style="margin:0">
+              <img src="assets/slide3.svg" alt="Gráfico de barras em que a parte dourada, os juros, cresce a cada período" width="800" height="400">
+              <figcaption><strong>Deixe o tempo trabalhar</strong>Juros compostos fazem pequenas quantias virarem grandes.</figcaption>
+            </figure>
+          </div>
+          <div class="carousel-controls">
+            <button class="icon-btn" type="button" id="prevSlide" aria-label="Slide anterior">‹</button>
+            <div class="dots" id="dots" role="group" aria-label="Escolher slide"></div>
+            <button class="icon-btn" type="button" id="playPause" aria-label="Pausar rotação automática" aria-pressed="false">⏸</button>
+            <button class="icon-btn" type="button" id="nextSlide" aria-label="Próximo slide">›</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CARTÕES: 3 PASSOS ============ -->
+    <section id="aprender" aria-labelledby="titulo-aprender">
+      <div class="container">
+        <h2 id="titulo-aprender">3 passos para começar</h2>
+        <p class="section-sub">Cada cartão explica um hábito financeiro. Toque em “Ver exemplo” para ver na prática.</p>
+        <div class="grid grid-3">
+          <article class="card card-explain">
+            <span class="icon" aria-hidden="true">🎯</span>
+            <span class="tag">Passo 1</span>
+            <h3>Saiba para onde vai seu dinheiro</h3>
+            <p>Anote o que entra (mesada, bicos, presentes) e o que sai. Quem se enxerga, se controla.</p>
+            <details><summary>Ver exemplo</summary>
+              <div class="example">Entrou R$ 200. Saiu R$ 80 em lanches e R$ 60 em jogos. Sobraram R$ 60 para guardar.</div>
+            </details>
+          </article>
+          <article class="card card-explain">
+            <span class="icon" aria-hidden="true">🐷</span>
+            <span class="tag">Passo 2</span>
+            <h3>Pague-se primeiro</h3>
+            <p>Guarde antes de gastar. Comece com 10% de tudo o que receber e aumente com o tempo.</p>
+            <details><summary>Ver exemplo</summary>
+              <div class="example">Recebeu R$ 100? Guarde R$ 10 no mesmo dia. Em 12 meses são R$ 120 sem sentir.</div>
+            </details>
+          </article>
+          <article class="card card-explain">
+            <span class="icon" aria-hidden="true">📈</span>
+            <span class="tag">Passo 3</span>
+            <h3>Faça o dinheiro trabalhar</h3>
+            <p>Com o dinheiro guardado, aprenda como a renda fixa e os juros compostos funcionam.</p>
+            <details><summary>Ver exemplo</summary>
+              <div class="example">R$ 50 por mês a 1% ao mês, durante 24 meses, viram mais de R$ 1.300.</div>
+            </details>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABAS + PESQUISA (GLOSSÁRIO) ============ -->
+    <section class="band" id="glossario" aria-labelledby="titulo-glossario">
+      <div class="container">
+        <h2 id="titulo-glossario">Glossário financeiro</h2>
+        <p class="section-sub">Pesquise um termo ou escolha uma categoria.</p>
+
+        <div class="search-wrap">
+          <div class="field">
+            <label for="busca">Pesquisar termo</label>
+            <input type="search" id="busca" placeholder="Ex.: juros, reserva, inflação…" autocomplete="off">
+          </div>
+        </div>
+
+        <div role="tablist" aria-label="Categorias do glossário" id="tabs"></div>
+        <p class="result-count" id="resultCount" role="status" aria-live="polite"></p>
+        <div class="grid grid-3" id="glossGrid" role="tabpanel" aria-labelledby="tab-tudo" tabindex="0"></div>
+        <div class="empty" id="emptyMsg" hidden>Nenhum termo encontrado. Tente outra palavra.</div>
+      </div>
+    </section>
+
+    <!-- ============ CALCULADORA ============ -->
+    <section id="calculadora" aria-labelledby="titulo-calc">
+      <div class="container">
+        <h2 id="titulo-calc">Calculadora de juros compostos</h2>
+        <p class="section-sub">Veja como um valor guardado todo mês cresce com o tempo.</p>
+        <div class="calc">
+          <form class="form-card" id="calcForm" novalidate>
+            <div class="field">
+              <label for="cInicial">Valor inicial (R$)</label>
+              <input type="number" id="cInicial" min="0" step="0.01" value="100" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="cMensal">Quanto vou guardar por mês (R$)</label>
+              <input type="number" id="cMensal" min="0" step="0.01" value="50" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="cTaxa">Taxa de juros ao mês (%)</label>
+              <input type="number" id="cTaxa" min="0" step="0.01" value="1" inputmode="decimal" aria-describedby="taxaHint">
+              <span class="hint" id="taxaHint">Exemplo educativo: 1% ao mês. Não é uma promessa de rendimento.</span>
+            </div>
+            <div class="field">
+              <label for="cMeses">Por quantos meses</label>
+              <input type="number" id="cMeses" min="1" max="600" step="1" value="24" inputmode="numeric">
+            </div>
+            <p class="error" id="calcErro" role="alert"></p>
+            <button class="btn btn-green" type="submit">Calcular</button>
+          </form>
+
+          <div class="result-box" id="resultBox" aria-live="polite">
+            <p>Você terá</p>
+            <p class="big" id="rTotal">R$ 0,00</p>
+            <div class="bar" role="img" id="rBar" aria-label="Proporção entre valor guardado e juros"><span class="b-inv" id="barInv" style="width:50%"></span><span class="b-int" id="barInt" style="width:50%"></span></div>
+            <div class="legend">
+              <span><span class="sw" style="background:#fff"></span>Guardado: <strong id="rInv">R$ 0,00</strong></span>
+              <span><span class="sw" style="background:var(--gold)"></span>Juros: <strong id="rJur">R$ 0,00</strong></span>
+            </div>
+          </div>
+        </div>
+        <p class="disclaimer" style="margin-top:1.5rem"><strong>Simulação educativa.</strong> Valores fictícios. Este site não oferece recomendação de investimento.</p>
+      </div>
+    </section>
+
+    <!-- ============ CONTATO ============ -->
+    <section class="band" id="contato" aria-labelledby="titulo-contato">
+      <div class="container">
+        <h2 id="titulo-contato">Fale com a gente</h2>
+        <p class="section-sub">Dúvida, sugestão de tema ou elogio? Mande sua mensagem.</p>
+        <form class="form-card" id="contactForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="nome">Nome</label>
+              <input type="text" id="nome" name="nome" autocomplete="given-name" required aria-describedby="nomeErr">
+              <span class="error" id="nomeErr"></span>
+            </div>
+            <div class="field">
+              <label for="email">E-mail</label>
+              <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="emailErr">
+              <span class="error" id="emailErr"></span>
+            </div>
+            <div class="field full">
+              <label for="assunto">Assunto</label>
+              <select id="assunto" name="assunto">
+                <option>Dúvida</option><option>Sugestão</option><option>Elogio</option><option>Outro</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="msg">Mensagem</label>
+              <textarea id="msg" name="msg" required aria-describedby="msgErr"></textarea>
+              <span class="error" id="msgErr"></span>
+            </div>
+          </div>
+          <p class="hint">Não envie dados bancários, CPF ou senhas.</p>
+          <button class="btn" type="submit">Enviar mensagem</button>
+          <div class="notice" id="contactOk" role="status" hidden style="margin-top:1rem">✅ Mensagem recebida (simulação). Obrigado!</div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ RODAPÉ ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p><strong>Cofrinho 2.0</strong></p>
+          <p>Educação financeira para adolescentes. Projeto acadêmico de Desenvolvimento de Interfaces.</p>
+        </div>
+        <nav aria-label="Links do rodapé">
+          <p><strong>Navegue</strong></p>
+          <ul>
+            <li><a href="#aprender">3 passos</a></li>
+            <li><a href="#glossario">Glossário</a></li>
+            <li><a href="#calculadora">Calculadora</a></li>
+            <li><a href="login.html">Entrar</a></li>
+          </ul>
+        </nav>
+        <div>
+          <p><strong>Acessibilidade</strong></p>
+          <p>Seguimos as diretrizes WCAG 2.2 nível AA. Use o botão ♿ no topo.</p>
+        </div>
+      </div>
+      <p class="copy">© 2026 Cofrinho 2.0 — Conteúdo educativo. Não constitui recomendação de investimento.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
