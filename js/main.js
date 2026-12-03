@@ -150,7 +150,10 @@
     { t: "Renda fixa", c: "Investir", i: "🏦", d: "Tipo de investimento com regras de rendimento conhecidas desde o início, como o CDB." },
     { t: "Inflação", c: "Básico", i: "🛒", d: "Aumento geral dos preços. Faz o mesmo dinheiro comprar menos com o tempo." },
     { t: "Crédito", c: "Dívidas", i: "💳", d: "Dinheiro emprestado que será pago depois, quase sempre com juros." },
-    { t: "Juros do cartão", c: "Dívidas", i: "⚠️", d: "Cobrança alta sobre quem não paga a fatura inteira. Por isso, evite o parcelamento do rotativo." }
+    { t: "Juros do cartão", c: "Dívidas", i: "⚠️", d: "Cobrança alta sobre quem não paga a fatura inteira. Por isso, evite o parcelamento do rotativo." },
+    { t: "Juros simples", c: "Investir", i: "➕", d: "Juros calculados sempre sobre o valor inicial, sem render sobre os juros anteriores. No longo prazo, rendem menos que os compostos." },
+    { t: "CDB", c: "Investir", i: "📄", d: "Certificado de Depósito Bancário: você empresta dinheiro ao banco e recebe de volta com juros no prazo combinado. É um tipo de renda fixa." },
+    { t: "Parcelamento", c: "Dívidas", i: "🧮", d: "Dividir uma compra em prestações. Confira se há juros: parcelar sem juros pode compensar, com juros o total sai mais caro." }
   ];
   const CATS = ["Tudo", "Básico", "Poupar", "Investir", "Dívidas"];
 
