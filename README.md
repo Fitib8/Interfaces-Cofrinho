@@ -1,6 +1,8 @@
 # 🐷 Cofrinho 2.0 — Educação financeira para adolescentes
 
-Site educativo para jovens de **14 a 17 anos** aprenderem a controlar, guardar e fazer o dinheiro render, em linguagem simples. Projeto final da disciplina **Desenvolvimento de Interfaces 2/2026**.
+O Cofrinho 2.0 é uma plataforma educativa criada para ensinar adolescentes de 14 a 17 anos a controlar, poupar e investir seu dinheiro de forma simples e prática.
+Por meio de glossário interativo, quiz e simulador de juros compostos, o site transforma conceitos financeiros complexos em aprendizado acessível para o dia a dia.
+Seu grande diferencial está na construção em código puro e altamente inclusivo, contando com painel completo de acessibilidade (WCAG 2.2), modo escuro e alto contraste.Cofrinho 2.0: educação financeira descomplicada e acessível para quem quer assumir o controle do próprio futuro hoje.
 
 > ⚠️ Projeto **100% educativo e fictício**: o login é uma simulação, nenhum dado real é coletado e a calculadora não é recomendação de investimento.
 
