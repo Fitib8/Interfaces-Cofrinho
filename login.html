@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar ou cadastrar — Cofrinho 2.0</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    try {
+      var s = JSON.parse(localStorage.getItem("cofrinho-a11y") || "{}");
+      var d = document.documentElement;
+      d.dataset.theme = s.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      if (s.contrast) d.dataset.contrast = "high";
+      if (s.dyslexia) d.dataset.dyslexia = "on";
+      if (s.motion === false) d.dataset.motion = "off";
+      d.style.setProperty("--font-scale", s.scale || 1);
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o formulário</a>
+
+  <div style="position:absolute;top:1rem;right:1rem;display:flex;gap:.5rem">
+    <button class="icon-btn" id="themeToggle" type="button" aria-label="Alternar modo claro e escuro" aria-pressed="false">🌙</button>
+    <button class="icon-btn" id="a11yToggle" type="button" aria-label="Abrir painel de acessibilidade" aria-expanded="false" aria-controls="a11yPanel">♿</button>
+  </div>
+
+  <aside class="a11y-panel" id="a11yPanel" role="region" aria-labelledby="a11yTitle" hidden>
+    <h2 id="a11yTitle">Acessibilidade</h2>
+    <div class="a11y-row"><span class="lbl" id="lblTheme">Modo escuro</span><span class="switch"><input type="checkbox" id="optDark" aria-labelledby="lblTheme"><span class="track"></span></span></div>
+    <div class="a11y-row"><span class="lbl" id="lblSize">Tamanho da fonte</span>
+      <span class="a11y-size" role="group" aria-labelledby="lblSize">
+        <button class="icon-btn" type="button" id="fontDown" aria-label="Diminuir fonte">A−</button>
+        <button class="icon-btn" type="button" id="fontReset" aria-label="Fonte padrão">A</button>
+        <button class="icon-btn" type="button" id="fontUp" aria-label="Aumentar fonte">A+</button>
+      </span></div>
+    <div class="a11y-row"><span class="lbl" id="lblContrast">Alto contraste</span><span class="switch"><input type="checkbox" id="optContrast" aria-labelledby="lblContrast"><span class="track"></span></span></div>
+    <div class="a11y-row"><span class="lbl" id="lblDys">Fonte e espaçamento fáceis de ler</span><span class="switch"><input type="checkbox" id="optDyslexia" aria-labelledby="lblDys"><span class="track"></span></span></div>
+    <div class="a11y-row"><span class="lbl" id="lblMotion">Reduzir animações</span><span class="switch"><input type="checkbox" id="optMotion" aria-labelledby="lblMotion"><span class="track"></span></span></div>
+    <div class="a11y-row"><button class="btn btn-outline btn-block" type="button" id="a11yReset">Restaurar padrão</button></div>
+  </aside>
+
+  <main class="login-page" id="conteudo">
+    <div class="login-box">
+      <p style="text-align:center"><a class="brand" href="index.html" style="justify-content:center"><img class="brand-logo" src="assets/logo.svg" alt="" width="36" height="36">Cofrinho 2.0</a></p>
+
+      <div class="form-card">
+        <!-- Abas: Entrar / Cadastrar -->
+        <div role="tablist" aria-label="Acesso à conta" class="auth-tabs" id="authTabs">
+          <button type="button" role="tab" id="tab-entrar" aria-selected="true" aria-controls="painel-entrar">Entrar</button>
+          <button type="button" role="tab" id="tab-cadastrar" aria-selected="false" aria-controls="painel-cadastrar" tabindex="-1">Cadastrar</button>
+        </div>
+        <p class="disclaimer">Ambiente de <strong>demonstração</strong>. Não use sua senha real. Nenhuma senha é guardada.</p>
+
+        <!-- ENTRAR -->
+        <div id="painel-entrar" role="tabpanel" aria-labelledby="tab-entrar">
+          <form id="loginForm" novalidate>
+            <h1 id="loginTitle" style="font-size:1.6rem;margin-top:1rem">Entrar</h1>
+            <div class="field">
+              <label for="lEmail">E-mail</label>
+              <input type="email" id="lEmail" autocomplete="email" required aria-describedby="lEmailErr">
+              <span class="error" id="lEmailErr"></span>
+            </div>
+            <div class="field">
+              <label for="lSenha">Senha</label>
+              <div class="pw-wrap">
+                <input type="password" id="lSenha" autocomplete="current-password" required aria-describedby="lSenhaErr">
+                <button class="icon-btn" type="button" id="showPw" aria-label="Mostrar senha" aria-pressed="false">👁</button>
+              </div>
+              <span class="error" id="lSenhaErr"></span>
+            </div>
+            <label style="display:flex;gap:.6rem;align-items:center;margin:.5rem 0 1rem;min-height:44px">
+              <input type="checkbox" id="lembrar" style="width:22px;height:22px"> Lembrar meu nome neste aparelho
+            </label>
+            <button class="btn btn-block" type="submit">Entrar</button>
+            <div class="notice" id="loginOk" role="status" hidden style="margin-top:1rem"></div>
+            <div class="login-links">
+              <a href="index.html">← Voltar ao site</a>
+              <a href="#" id="forgot">Esqueci a senha</a>
+            </div>
+          </form>
+        </div>
+
+        <!-- CADASTRAR -->
+        <div id="painel-cadastrar" role="tabpanel" aria-labelledby="tab-cadastrar" hidden>
+          <form id="signupForm" novalidate>
+            <h1 id="signupTitle" style="font-size:1.6rem;margin-top:1rem">Criar conta</h1>
+            <div class="field">
+              <label for="sNome">Nome</label>
+              <input type="text" id="sNome" autocomplete="given-name" required aria-describedby="sNomeErr">
+              <span class="error" id="sNomeErr"></span>
+            </div>
+            <div class="field">
+              <label for="sEmail">E-mail</label>
+              <input type="email" id="sEmail" autocomplete="email" required aria-describedby="sEmailErr">
+              <span class="error" id="sEmailErr"></span>
+            </div>
+            <div class="field">
+              <label for="sSenha">Senha</label>
+              <input type="password" id="sSenha" autocomplete="new-password" required aria-describedby="sSenhaHint sSenhaErr">
+              <span class="hint" id="sSenhaHint">Mínimo de 6 caracteres. <strong id="forca" aria-live="polite"></strong></span>
+              <span class="error" id="sSenhaErr"></span>
+            </div>
+            <div class="field">
+              <label for="sSenha2">Confirmar senha</label>
+              <input type="password" id="sSenha2" autocomplete="new-password" required aria-describedby="sSenha2Err">
+              <span class="error" id="sSenha2Err"></span>
+            </div>
+            <label style="display:flex;gap:.6rem;align-items:flex-start;margin:.5rem 0 .2rem;min-height:44px">
+              <input type="checkbox" id="sAceite" style="width:22px;height:22px;flex:none;margin-top:.15rem" aria-describedby="sAceiteErr"> Entendi que este é um cadastro de demonstração e que não devo usar dados reais.
+            </label>
+            <span class="error" id="sAceiteErr"></span>
+            <button class="btn btn-green btn-block" type="submit">Criar conta</button>
+            <div class="notice" id="signupOk" role="status" hidden style="margin-top:1rem"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="js/main.js"></script>
+</body>
+</html>
