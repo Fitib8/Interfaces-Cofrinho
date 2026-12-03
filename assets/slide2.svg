@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" role="img" aria-labelledby="t"><title id="t">Barra de progresso de uma meta de economia</title>
+<rect width="800" height="400" fill="#0B7A4B"/>
+<circle cx="90" cy="60" r="130" fill="#0B3C5D" opacity=".35"/>
+<circle cx="730" cy="360" r="150" fill="#F5B700" opacity=".22"/>
+<rect x="110" y="90" width="580" height="220" rx="24" fill="#FFFFFF"/>
+<text x="150" y="150" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#0B1F33">Meta: tênis novo</text>
+<text x="150" y="190" font-family="Arial, sans-serif" font-size="22" fill="#3D4F63">R$ 360 de R$ 600</text>
+<rect x="150" y="215" width="500" height="34" rx="17" fill="#E8F0F8" stroke="#0B3C5D" stroke-width="3"/>
+<rect x="150" y="215" width="300" height="34" rx="17" fill="#F5B700"/>
+<text x="650" y="280" font-family="Arial, sans-serif" font-size="26" font-weight="700" text-anchor="end" fill="#0B1F33">60%</text>
+<circle cx="640" cy="110" r="0" fill="none"/>
+<g transform="translate(560 112)"><circle r="26" cx="26" cy="26" fill="#0B7A4B"/><path d="M13 27 l9 9 l18 -18" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

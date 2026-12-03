@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" role="img" aria-labelledby="t"><title id="t">Gráfico de crescimento com juros compostos</title>
+<rect width="800" height="400" fill="#0A1422"/>
+<circle cx="720" cy="50" r="130" fill="#0B7A4B" opacity=".4"/>
+<circle cx="60" cy="380" r="150" fill="#0A5A99" opacity=".4"/>
+<g stroke="#35506F" stroke-width="2"><line x1="90" y1="340" x2="730" y2="340"/><line x1="90" y1="260" x2="730" y2="260"/><line x1="90" y1="180" x2="730" y2="180"/><line x1="90" y1="100" x2="730" y2="100"/></g>
+<g fill="#8CCBFF"><rect x="120" y="300" width="60" height="40" rx="6"/><rect x="220" y="285" width="60" height="55" rx="6"/><rect x="320" y="262" width="60" height="78" rx="6"/><rect x="420" y="230" width="60" height="110" rx="6"/><rect x="520" y="185" width="60" height="155" rx="6"/><rect x="620" y="120" width="60" height="220" rx="6"/></g>
+<g fill="#FFD25A"><rect x="120" y="290" width="60" height="10" rx="4"/><rect x="220" y="265" width="60" height="20" rx="4"/><rect x="320" y="232" width="60" height="30" rx="4"/><rect x="420" y="190" width="60" height="40" rx="4"/><rect x="520" y="130" width="60" height="55" rx="4"/><rect x="620" y="45" width="60" height="75" rx="4"/></g>
+<text x="90" y="38" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#EAF1F8">Juros sobre juros</text>
+<text x="90" y="372" font-family="Arial, sans-serif" font-size="18" fill="#B3C3D4">Azul: o que você guardou · Dourado: os juros</text>
+</svg>

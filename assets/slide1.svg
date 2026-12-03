@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" role="img" aria-labelledby="t"><title id="t">Moedas empilhadas ao lado de um cofrinho</title>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B3C5D"/><stop offset="1" stop-color="#0A5A99"/></linearGradient></defs>
+<rect width="800" height="400" fill="url(#g)"/>
+<circle cx="700" cy="60" r="120" fill="#0B7A4B" opacity=".35"/>
+<circle cx="90" cy="360" r="140" fill="#F5B700" opacity=".18"/>
+<!-- cofrinho -->
+<ellipse cx="300" cy="230" rx="140" ry="100" fill="#F5B700"/>
+<circle cx="410" cy="210" r="42" fill="#F5B700"/>
+<ellipse cx="438" cy="214" rx="22" ry="17" fill="#E09F00"/>
+<circle cx="426" cy="214" r="4" fill="#0B1F33"/><circle cx="446" cy="214" r="4" fill="#0B1F33"/>
+<polygon points="385,150 405,115 425,160" fill="#F5B700"/>
+<circle cx="385" cy="190" r="9" fill="#0B1F33"/>
+<rect x="215" y="318" width="34" height="50" rx="8" fill="#E09F00"/>
+<rect x="335" y="318" width="34" height="50" rx="8" fill="#E09F00"/>
+<rect x="250" y="146" width="90" height="12" rx="6" fill="#0B1F33"/>
+<path d="M162 220 q-40 -10 -30 -40" stroke="#E09F00" stroke-width="12" fill="none" stroke-linecap="round"/>
+<!-- moeda caindo -->
+<circle cx="295" cy="80" r="34" fill="#FFD25A" stroke="#E09F00" stroke-width="6"/>
+<text x="295" y="93" font-family="Arial, sans-serif" font-size="38" font-weight="700" text-anchor="middle" fill="#0B1F33">R$</text>
+<!-- pilha moedas -->
+<g fill="#FFD25A" stroke="#E09F00" stroke-width="5">
+<ellipse cx="610" cy="340" rx="70" ry="20"/><ellipse cx="610" cy="310" rx="70" ry="20"/><ellipse cx="610" cy="280" rx="70" ry="20"/><ellipse cx="610" cy="250" rx="70" ry="20"/><ellipse cx="610" cy="220" rx="70" ry="20"/>
+</g>
+</svg>
