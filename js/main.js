@@ -389,7 +389,21 @@
     });
   }
 
+  /* ---------------------------------------------------------
+     8. BOTÃO "VOLTAR AO TOPO"
+     --------------------------------------------------------- */
+  function initToTop() {
+    const btn = $("#toTop"); if (!btn) return;
+    const toggle = () => { btn.hidden = window.scrollY < 600; };
+    window.addEventListener("scroll", toggle, { passive: true });
+    btn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: reduceMotion() ? "auto" : "smooth" });
+      const brand = $(".brand"); if (brand) brand.focus({ preventScroll: true });
+    });
+    toggle();
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
-    initA11y(); initCarousel(); initGlossary(); initCalc(); initContact(); initLogin(); initAuthTabs();
+    initA11y(); initCarousel(); initGlossary(); initCalc(); initContact(); initLogin(); initAuthTabs(); initToTop();
   });
 })();

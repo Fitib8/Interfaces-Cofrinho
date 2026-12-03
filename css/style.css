@@ -315,3 +315,13 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
 .auth-tabs [role="tab"] { flex: 1; }
 .login-box .field { margin-bottom: .9rem; }
 .login-box form { display: block; }
+
+/* ---------- 16. Botão voltar ao topo ---------- */
+.to-top {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 120;
+  width: 48px; height: 48px; border-radius: 50%;
+  border: 2px solid var(--primary); background: var(--primary); color: var(--on-primary);
+  font-size: 1.4rem; font-weight: 800; cursor: pointer; box-shadow: var(--shadow);
+}
+.to-top[hidden] { display: none; }
+.to-top:hover { filter: brightness(1.1); }
