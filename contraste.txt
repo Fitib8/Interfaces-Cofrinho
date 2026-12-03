@@ -1,0 +1,38 @@
+
+## Claro
+Par                                        Texto    Fundo      Razão  Nível
+Texto / fundo                              #0B1F33  #F4F8FC   15.64:1  AAA
+Texto / cartão                             #0B1F33  #FFFFFF   16.69:1  AAA
+Texto secundário / cartão                  #3D4F63  #FFFFFF    8.41:1  AAA
+Texto secundário / fundo                   #3D4F63  #F4F8FC    7.88:1  AAA
+Botão primário (branco / azul)             #FFFFFF  #0B3C5D   11.55:1  AAA
+Botão verde (branco / verde)               #FFFFFF  #0B7A4B    5.39:1  AA
+Botão dourado (azul / dourado)             #0B1F33  #F5B700    9.27:1  AAA
+Link / fundo                               #0A5A99  #F4F8FC    6.70:1  AA
+Link / cartão                              #0A5A99  #FFFFFF    7.15:1  AAA
+Verde destaque / fundo                     #0B7A4B  #F4F8FC    5.05:1  AA
+Erro / cartão                              #A61E2E  #FFFFFF    7.38:1  AAA
+Borda de campo / cartão (UI)               #0B1F33  #FFFFFF   16.69:1  AAA
+Foco / fundo (UI)                          #0B3C5D  #F4F8FC   10.82:1  AAA
+
+## Escuro
+Par                                        Texto    Fundo      Razão  Nível
+Texto / fundo                              #EAF1F8  #0A1422   16.23:1  AAA
+Texto / cartão                             #EAF1F8  #122036   14.34:1  AAA
+Texto secundário / cartão                  #B3C3D4  #122036    9.08:1  AAA
+Botão primário (escuro / azul claro)       #0A1422  #8CCBFF   10.65:1  AAA
+Botão verde (escuro / verde)               #06251A  #4FD69C    8.88:1  AAA
+Botão dourado (escuro / dourado)           #0A1422  #FFD25A   12.87:1  AAA
+Link / fundo                               #8CCBFF  #0A1422   10.65:1  AAA
+Dourado / fundo                            #FFD25A  #0A1422   12.87:1  AAA
+Erro / cartão                              #FF8A96  #122036    7.26:1  AAA
+Borda de campo / cartão (UI)               #EAF1F8  #122036   14.34:1  AAA
+Foco branco / fundo (UI)                   #FFFFFF  #0A1422   18.48:1  AAA
+
+## Alto contraste
+Par                                        Texto    Fundo      Razão  Nível
+Texto / fundo                              #FFFFFF  #000000   21.00:1  AAA
+Botão primário (preto / amarelo)           #000000  #FFEB3B   17.20:1  AAA
+Botão verde (preto / verde)                #000000  #00FF9C   15.78:1  AAA
+Link / fundo                               #8AE1FF  #000000   14.29:1  AAA
+Erro / fundo                               #FF9AA2  #000000   10.40:1  AAA
